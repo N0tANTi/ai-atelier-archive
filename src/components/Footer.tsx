@@ -1,9 +1,11 @@
-import { ArrowUpRight, Globe } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Coffee, Globe } from 'lucide-react';
 import { siteConfig } from '../site.config';
-import { DouyinIcon, GitHubIcon } from './CreatorProfileSection';
+import { DouyinIcon, GitHubIcon, SponsorModal } from './CreatorProfileSection';
 
 export function Footer() {
   const { creator } = siteConfig;
+  const [sponsorOpen, setSponsorOpen] = useState(false);
 
   return (
     <footer className="bg-[var(--bg-dark-band)] text-white">
@@ -26,7 +28,17 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 font-mono-tech text-[11px] text-white/70">
+        <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] text-white/70">
+          {creator.sponsor.enabled && (
+            <button
+              onClick={() => setSponsorOpen(true)}
+              className="inline-flex items-center gap-1.5 bg-[#FAD24B] px-3 py-1.5 font-bold text-[#1E1919] transition-colors hover:bg-white"
+            >
+              <Coffee className="h-3.5 w-3.5" />
+              <span>请喝杯咖啡</span>
+            </button>
+          )}
+
           <a
             href={creator.douyinUrl}
             target="_blank"
@@ -61,6 +73,8 @@ export function Footer() {
           </a>
         </div>
       </div>
+
+      <SponsorModal open={sponsorOpen} onClose={() => setSponsorOpen(false)} />
     </footer>
   );
 }

@@ -94,11 +94,11 @@ export function SponsorModal({
           )}
 
           {activeQr && (
-            <div className="mt-5 flex justify-center border border-[var(--blueprint-line-strong)] bg-[var(--bg-subtle)] p-4">
+            <div className="mt-5 flex justify-center border border-[var(--blueprint-line-strong)] bg-[var(--bg-subtle)] p-3">
               <img
                 src={activeQr}
-                alt={channel === 'wechat' ? '微信赞赏码' : '支付宝收款码'}
-                className="h-56 w-56 object-contain"
+                alt={channel === 'wechat' ? '阿提笔记 · 微信赞赏码' : '阿提笔记 · 支付宝收款码'}
+                className="max-h-[360px] w-auto object-contain shadow-sm"
               />
             </div>
           )}

@@ -27,12 +27,12 @@ export const siteConfig = {
       'AI Workflow',
     ],
     sponsor: {
-      enabled: false,
+      enabled: true,
       headline: '请阿提喝杯咖啡',
       subtitle: 'VOLUNTARY APPRECIATION · 个人开源创作自愿赞赏',
-      note: '所有 3D 交互实验、源码与笔记均免费公开。如果这些作品给过你一点灵感，欢迎自愿赞赏支持持续创作。',
-      wechatQr: '',
-      alipayQr: '',
+      note: '所有 3D 交互实验、源码与笔记均免费公开。如果这些作品给过你一点灵感，欢迎扫码自愿赞赏支持持续创作。',
+      wechatQr: './sponsor/wechat-qr.png',
+      alipayQr: './sponsor/alipay-qr.jpg',
     },
   },
   folderCategories: {
