@@ -2,6 +2,7 @@ import { Search, LayoutGrid } from 'lucide-react';
 import { siteConfig } from '../site.config';
 import { projects, allPromptCards } from '../lib/content';
 import type { GlobalHubRoute } from './PinwheelMosaic';
+import { DouyinIcon, GitHubIcon } from './CreatorProfileSection';
 
 export type ActiveViewType = GlobalHubRoute | 'project' | 'doc';
 
@@ -84,8 +85,30 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right: Quick Search + Mosaic Drawer Trigger */}
+        {/* Right: Creator Socials + Quick Search + Mosaic Drawer Trigger */}
         <div className="flex shrink-0 items-center gap-2">
+          <a
+            href={siteConfig.creator.douyinUrl}
+            target="_blank"
+            rel="noreferrer"
+            title={`抖音 ${siteConfig.creator.douyinHandle}`}
+            className="hidden items-center gap-1.5 whitespace-nowrap border border-[var(--hairline-strong)] bg-white px-2.5 py-1.5 font-mono-tech text-[11px] font-semibold text-[var(--ink-base)] transition-colors hover:border-[#1E1919] hover:bg-[#1E1919] hover:text-white xl:inline-flex"
+          >
+            <DouyinIcon className="h-3.5 w-3.5 text-[var(--brand-blue)]" />
+            <span>{siteConfig.creator.douyinHandle}</span>
+          </a>
+
+          <a
+            href={siteConfig.creator.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            title={`GitHub ${siteConfig.creator.githubHandle}`}
+            aria-label="GitHub 主页"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center border border-[var(--hairline-strong)] bg-white text-[var(--ink-base)] transition-colors hover:border-[#1E1919] hover:bg-[#1E1919] hover:text-white md:flex"
+          >
+            <GitHubIcon className="h-4 w-4" />
+          </a>
+
           <button
             onClick={onOpenSearch}
             className="group flex items-center gap-2 whitespace-nowrap border border-[var(--hairline-strong)] bg-white px-3 py-1.5 text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--brand-blue)] hover:text-[var(--ink-base)]"

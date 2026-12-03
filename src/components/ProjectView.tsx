@@ -20,6 +20,7 @@ import { useCopy } from '../lib/useCopy';
 import { PromptCardItem } from './PromptCardItem';
 import { InteractiveSpecimenWidgets } from './InteractiveSpecimenWidgets';
 import { SourceCodePanel } from './SourceCodePanel';
+import { CreatorMiniStrip } from './CreatorProfileSection';
 
 export type ProjectTab = 'overview' | 'prompts' | 'tech' | 'source';
 
@@ -784,6 +785,8 @@ export function ProjectView({
           {activeTab === 'source' && hasSource && (
             <SourceCodePanel project={project} mode="source-only" />
           )}
+
+          <CreatorMiniStrip />
         </div>
       </section>
     </div>

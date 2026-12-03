@@ -17,6 +17,7 @@ import { type GlobalHubRoute, type MosaicAction } from './PinwheelMosaic';
 import { BlueprintIntroStage } from './BlueprintIntroStage';
 import { ProjectCard } from './ProjectCard';
 import { PromptCardItem } from './PromptCardItem';
+import { CreatorProfileSection } from './CreatorProfileSection';
 import type { ProjectTab } from './ProjectView';
 
 interface HomeViewProps {
@@ -291,6 +292,9 @@ export function HomeView({
           </div>
         </div>
       </section>
+
+      {/* 5. CREATOR PROFILE & SOCIAL LINKS BAND */}
+      <CreatorProfileSection />
     </div>
   );
 }
