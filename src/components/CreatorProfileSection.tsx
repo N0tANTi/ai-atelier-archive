@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, Coffee, Globe, Sparkles, X } from 'lucide-react';
 import { siteConfig } from '../site.config';
 import { projects, allDemos, allRepos } from '../lib/content';
@@ -33,17 +34,26 @@ export function SponsorModal({
     hasWechat ? 'wechat' : 'alipay'
   );
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open || !sponsor.enabled) return null;
 
   const activeQr = channel === 'wechat' ? sponsor.wechatQr : sponsor.alipayQr;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md border border-[var(--ink-base)] bg-white text-[var(--ink-base)] shadow-2xl"
+        className="my-auto w-full max-w-md border border-[var(--ink-base)] bg-white text-[var(--ink-base)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--blueprint-line)] bg-[var(--bg-dark-band)] px-5 py-4 text-white">
@@ -104,7 +114,8 @@ export function SponsorModal({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

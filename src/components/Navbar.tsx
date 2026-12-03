@@ -1,8 +1,9 @@
-import { Search, LayoutGrid } from 'lucide-react';
+import { useState } from 'react';
+import { Coffee, Search, LayoutGrid } from 'lucide-react';
 import { siteConfig } from '../site.config';
 import { projects, allPromptCards } from '../lib/content';
 import type { GlobalHubRoute } from './PinwheelMosaic';
-import { DouyinIcon, GitHubIcon } from './CreatorProfileSection';
+import { DouyinIcon, GitHubIcon, SponsorModal } from './CreatorProfileSection';
 
 export type ActiveViewType = GlobalHubRoute | 'project' | 'doc';
 
@@ -19,6 +20,7 @@ export function Navbar({
   onOpenSearch,
   onOpenMosaic,
 }: NavbarProps) {
+  const [sponsorOpen, setSponsorOpen] = useState(false);
   const navItems: { id: GlobalHubRoute; label: string; en: string }[] = [
     { id: 'home', label: '首页', en: 'INDEX' },
     { id: 'projects', label: '项目', en: 'PROJECTS' },
@@ -85,8 +87,19 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right: Creator Socials + Quick Search + Mosaic Drawer Trigger */}
+        {/* Right: Creator Socials + Sponsor + Quick Search + Mosaic Drawer Trigger */}
         <div className="flex shrink-0 items-center gap-2">
+          {siteConfig.creator.sponsor.enabled && (
+            <button
+              onClick={() => setSponsorOpen(true)}
+              title="请阿提喝杯咖啡"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#FAD24B] px-2.5 py-1.5 font-mono-tech text-[11px] font-bold text-[#1E1919] transition-colors hover:bg-[#1E1919] hover:text-[#FAD24B]"
+            >
+              <Coffee className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">请喝咖啡</span>
+            </button>
+          )}
+
           <a
             href={siteConfig.creator.douyinUrl}
             target="_blank"
@@ -152,6 +165,7 @@ export function Navbar({
           );
         })}
       </div>
+      <SponsorModal open={sponsorOpen} onClose={() => setSponsorOpen(false)} />
     </header>
   );
 }
